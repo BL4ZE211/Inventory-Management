@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Inventory Management System – Backend
 
 A RESTful backend application for managing inventory operations, built using **FastAPI**, **SQLAlchemy**, and **PostgreSQL**. The application provides APIs for user authentication with role-based access control, product and category management, stock operations, inventory analytics, and stock movement history.
@@ -260,3 +261,6 @@ The application uses PostgreSQL with UUID primary keys across all core entities:
 - Database schema migrations using Alembic.
 - Low-stock alerts and notifications.
 - Docker-based deployment setup.
+=======
+# Inventory-Management
+>>>>>>> ef80bf86d1aa0c89e5efa18c0620d75726f302fe
