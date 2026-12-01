@@ -33,4 +33,16 @@ api_v1.include_router(categories.router)
 api_v1.include_router(product.router)
 api_v1.include_router(stockMovements.router)
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://inventory-management-frontend-n0t1p9dcr-bl-4-ze1.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(api_v1)
