@@ -39,7 +39,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://inventory-management-frontend-n0t1p9dcr-bl-4-ze1.vercel.app",
+        "inventory-management-frontend-jade-three.vercel.app",
         *extra_origins,
     ],
     allow_origin_regex=r"https://inventory-management-frontend(-[a-z0-9]+)*-bl-4-ze1\.vercel\.app",
