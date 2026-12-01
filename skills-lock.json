@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "codebase-wiki": {
+      "source": "inkeep/open-knowledge-skills",
+      "commit": "6f2713963010ac24d6cf5c17cfda4876eb73defd",
+      "sourceType": "github",
+      "skillPath": "skills/starter-packs/codebase-wiki/codebase-wiki/SKILL.md",
+      "computedHash": "b410fc99c72242037a2bf9fc482e2033558d275f47431613e4be668217ec9410"
+    },
+    "improve-codebase-architecture": {
+      "source": "mattpocock/skills",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23"
+    }
+  }
+}
