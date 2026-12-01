@@ -22,6 +22,13 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 api_v1 = APIRouter(prefix="/api/v1")
 
+# ---- Response headers ----
+@app.middleware("http")
+async def set_referrer_policy(request, call_next):
+    response = await call_next(request)
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
 # ---- Rate limiting ----
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
