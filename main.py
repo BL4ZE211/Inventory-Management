@@ -42,7 +42,7 @@ app.add_middleware(
         "inventory-management-frontend-jade-three.vercel.app",
         *extra_origins,
     ],
-    allow_origin_regex=r"https://inventory-management-frontend(-[a-z0-9]+)*-bl-4-ze1\.vercel\.app",
+    allow_origin_regex=r"https://inventory-management-frontend[a-z0-9-]*\.vercel\.app",
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
