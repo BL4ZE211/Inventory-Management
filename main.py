@@ -27,15 +27,33 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
+# ---- CORS (outermost middleware so error responses include CORS headers) ----
+extra_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://inventory-management-frontend-n0t1p9dcr-bl-4-ze1.vercel.app",
+        *extra_origins,
+    ],
+    allow_origin_regex=r"https://inventory-management-frontend(-[a-z0-9]+)*-bl-4-ze1\.vercel\.app",
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # ---- Routers ----
 api_v1.include_router(users.router)
 api_v1.include_router(categories.router)
 api_v1.include_router(product.router)
 api_v1.include_router(stockMovements.router)
 
-# ---- CORS (added last so it is the outermost middleware) ----
-# Extra origins, comma-separated, set on Render, e.g.:
-# CORS_ORIGINS=https://your-production-domain.vercel.app,https://yourcustomdomain.com
 
 app.include_router(api_v1)
 
